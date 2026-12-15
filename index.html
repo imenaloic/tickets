@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tickets</title>
+<script>window.onerror=function(m){var f=function(){var b=document.getElementById('conn');if(b){b.hidden=false;b.textContent='This phone hit an error: '+m+' (tell Claude this message)'}};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#a8191f">
 <link rel="icon" href="icon-192.png">
@@ -13,8 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat+Brush&family=Courier+Prime:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6efe2,#0e1a14);--card:light-dark(#fffaf0,#16261e);--ink:light-dark(#1c1512,#f3eadb);--mute:light-dark(#6b5f55,#a9b8ad);--line:light-dark(#e2d6c2,#2a3d33);--red:#a8191f;--green:#174a32;--gold:#f2c230;--ok:#1d7a45;--bad:#b3202a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f6efe2;--card:#fffaf0;--ink:#1c1512;--mute:#6b5f55;--line:#e2d6c2;--red:#a8191f;--green:#174a32;--gold:#f2c230;--ok:#1d7a45;--bad:#b3202a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -67,7 +67,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .tk .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tk .acts .btn{min-height:44px;padding:0 14px;font-size:14px}
 code,.code{font-family:"Courier Prime",monospace;font-weight:700;letter-spacing:.04em}
-.msg{padding:12px 14px;border-radius:12px;background:light-dark(#fbe7c4,#3a2f12);margin:0 0 16px}
+.msg{padding:12px 14px;border-radius:12px;background:#fbe7c4;margin:0 0 16px}
 /* door */
 .door{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
 @media(max-width:820px){.door{grid-template-columns:minmax(0,1fr)}}
@@ -101,7 +101,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 th{font-size:13px;color:var(--mute);font-weight:600}
 td .btn{min-height:40px;padding:0 12px;font-size:13px}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
-.p-in{background:#d6f0de;color:#145a32}.p-out{background:light-dark(#efe5d3,#26372e);color:var(--ink)}.p-void{background:#f6d4d4;color:#8a1a1a}
+.p-in{background:#d6f0de;color:#145a32}.p-out{background:#efe5d3;color:var(--ink)}.p-void{background:#f6d4d4;color:#8a1a1a}
 .sh{display:inline-block;width:28px;text-align:center;border-radius:6px;color:#fff;font-size:12px;font-weight:700;padding:2px 0;margin-right:6px}
 .empty{padding:40px 20px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:16px}
 .refs{display:grid;gap:10px}
@@ -119,9 +119,10 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
 .cam::after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
 .ov{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;color:#fff;font:700 18px/1.25 "DM Sans",sans-serif}.ov b{display:block;font:400 30px/1.05 "DM Serif Display",serif}.ov.ok{background:var(--ok)}.ov.bad{background:var(--bad)}.ov.warn{background:#c98a10}
 .offline{background:var(--bad);color:#fff;text-align:center;padding:8px;font-weight:700}
+@media(max-width:600px){.top{gap:10px}.top img{width:44px;height:44px}.top h1{font-size:28px}.top p{font-size:20px}.stat{margin-left:0;width:100%;gap:16px}.stat b{font-size:22px}.who{width:100%}main{padding-block:16px 40px}.panel{padding:16px}h2{font-size:26px}}
 @media(prefers-reduced-motion:no-preference){.res{transition:background .15s}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]||{}).textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="offline" id="offline" hidden>No internet. Door checks need a connection to catch copied tickets.</div>
@@ -225,255 +226,887 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
 <script src="lib/firebase-auth-compat.js"></script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script>
-{
-if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SHOWS={
- HA:{name:'Home Alone',label:'SHOW 1',time:'7:00 – 9:00 PM',sub:'Family-friendly · bring the kids',bg:'#a8191f',accent:'#a8191f',pill:'#1d4d35',pillInk:'#f6eddc'},
- HG:{name:'The Hangover',label:'SHOW 2 · 18+',time:'9:30 – 11:00 PM',sub:'18+ · ID at the door',bg:'#0f4a30',accent:'#b3202a',pill:'#f2c230',pillInk:'#1c1512'}
+<script>var __defProp = Object.defineProperty;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
 };
-const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const fmt=n=>Number(n).toLocaleString('en-US')+' RWF';
-let db=null,dl=null,T=[],loaded=false;
-let st={show:'HA',qty:'1'};
-let cap=60;try{cap=+localStorage.getItem('mn-cap')||60}catch(e){}
-$('#cap').value=cap;
-const logo=$('#logo');
-
-/* ---------- ticket drawing ---------- */
-function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
-function fit(c,txt,max,size,font){let s=size;do{c.font=font.replace('S',s+'px')}while(c.measureText(txt).width>max&&(s-=2)>16);return s}
-function star(c,x,y,r){c.save();c.lineWidth=3;c.lineCap='round';for(let i=0;i<3;i++){const a=i*Math.PI/3;c.beginPath();c.moveTo(x-Math.cos(a)*r,y-Math.sin(a)*r);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke()}c.restore()}
-function chip(c,x,y,r,col,edge){c.save();c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=edge;c.lineWidth=r*.22;c.setLineDash([r*.32,r*.32]);c.beginPath();c.arc(x,y,r*.86,0,7);c.stroke();c.setLineDash([]);c.lineWidth=3;c.beginPath();c.arc(x,y,r*.52,0,7);c.stroke();c.restore()}
-function draw(cv,t){
- const c=cv.getContext('2d'),S=SHOWS[t.show],W=1080,H=1350,cream='#f6eddc',ink='#1c1512';
- c.clearRect(0,0,W,H);c.fillStyle=S.bg;c.fillRect(0,0,W,H);
- const ls=v=>{if('letterSpacing' in c)c.letterSpacing=v};
- if(t.show==='HA'){
-  for(const y of[0,H-16]){c.fillStyle='#1d4d35';c.fillRect(0,y,W,16);c.fillStyle='#f2c230';for(let x=24;x<W;x+=56)c.fillRect(x,y,12,16)}
-  c.strokeStyle='rgba(246,237,220,.8)';star(c,640,180,14);star(c,760,150,9);c.fillStyle='rgba(246,237,220,.7)';c.beginPath();c.arc(700,200,4,0,7);c.fill();
- }else{
-  c.strokeStyle='#b8a35a';c.lineWidth=2;rr(c,18,18,W-36,H-36,30);c.stroke();
- }
- // header
- c.fillStyle=cream;c.beginPath();c.arc(112,110,48,0,7);c.fill();
- if(logo.complete&&logo.naturalWidth)c.drawImage(logo,64,62,96,96);
- c.fillStyle=cream;c.font='22px "Courier Prime",monospace';ls('5px');c.textAlign='left';
- c.fillText('SIROCCO Y SOL',178,102);c.fillText('ROOFTOP · KIGALI',178,132);
- c.font='bold 21px "Courier Prime",monospace';ls('3px');const pw=c.measureText(S.label).width+44;
- c.fillStyle=S.pill;rr(c,1016-pw,86,pw,48,24);c.fill();c.fillStyle=S.pillInk;c.fillText(S.label,1016-pw+22,118);ls('0px');
- // card
- c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=36;c.shadowOffsetY=14;c.fillStyle=cream;rr(c,64,220,952,1010,28);c.fill();c.restore();
- if(t.show==='HG'){chip(c,1000,250,58,'#b3202a',cream);chip(c,1040,350,40,'#1c1512','#f2c230');chip(c,70,1180,52,'#f2c230','#1c1512')}
- const PY=870;c.fillStyle=S.bg;for(const x of[64,1016]){c.beginPath();c.arc(x,PY,26,0,7);c.fill()}
- c.strokeStyle='rgba(28,21,18,.35)';c.lineWidth=3;c.setLineDash([10,10]);c.beginPath();c.moveTo(110,PY);c.lineTo(970,PY);c.stroke();c.setLineDash([]);
- // upper
- const X=120;c.textAlign='left';
- c.fillStyle=S.accent;c.font='46px "Caveat Brush",cursive';c.fillText('Rooftop Movie Night presents',X,305);
- c.fillStyle=ink;fit(c,S.name,840,124,'S "DM Serif Display",Georgia,serif');c.fillText(S.name,X-4,428);
- c.font='25px "Courier Prime",monospace';ls('3px');c.fillStyle='rgba(28,21,18,.8)';c.fillText('TUESDAY 22 DECEMBER · '+S.time.replace('–','-'),X,486);
- c.font='20px "Courier Prime",monospace';c.fillStyle='rgba(28,21,18,.6)';c.fillText('TICKET HOLDER',X,572);ls('0px');
- c.save();c.translate(850,690);c.rotate(-.12);c.strokeStyle=S.accent;c.lineWidth=5;rr(c,-130,-78,260,156,18);c.stroke();c.lineWidth=2;rr(c,-116,-64,232,128,12);c.stroke();c.fillStyle=S.accent;c.textAlign='center';c.font='64px "DM Serif Display",Georgia,serif';c.fillText('Admit',0,-4);c.fillText('one',0,52);c.restore();
- c.textAlign='left';c.fillStyle=ink;fit(c,t.name||'Guest name',560,60,'S "DM Serif Display",Georgia,serif');c.fillText(t.name||'Guest name',X,640);
- c.font='20px "Courier Prime",monospace';ls('3px');c.fillStyle='rgba(28,21,18,.6)';c.fillText('PAID',X,712);ls('0px');
- c.fillStyle=ink;c.font='34px "DM Serif Display",Georgia,serif';c.fillText(t.price?fmt(t.price)+' · '+t.pay:'Complimentary',X,756);
- c.font='26px "Caveat Brush",cursive';c.fillStyle=S.accent;c.fillText(t.pop?'Free popcorn — thanks for the story!':S.sub,X,818);
- // stub
- const q=qrcode(0,'M');q.addData(t.code);q.make();const n=q.getModuleCount(),qs=270,qx=X,qy=PY+44;
- c.fillStyle='#fff';rr(c,qx,qy,qs,qs,14);c.fill();const m=(qs-28)/n;c.fillStyle=ink;
- for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(qx+14+k*m,qy+14+r*m,Math.ceil(m),Math.ceil(m));
- const RX=450;c.font='20px "Courier Prime",monospace';ls('3px');c.fillStyle='rgba(28,21,18,.6)';c.fillText('ENTRY CODE',RX,PY+80);
- c.fillStyle=ink;c.font='bold 54px "Courier Prime",monospace';ls('2px');c.fillText(t.code,RX,PY+140);ls('0px');
- c.font='26px "DM Sans",sans-serif';c.fillStyle='rgba(28,21,18,.85)';c.fillText('Show this QR at the door. It works once:',RX,PY+196);c.fillText('copies of a used ticket won’t get in.',RX,PY+230);
- c.font='19px "Courier Prime",monospace';c.fillStyle='rgba(28,21,18,.65)';c.fillText('Amani Hotel Building, 4th Floor',RX,PY+290);c.fillText('KG 17 Ave, Kigali'+(t.show==='HG'?' · 18+ ID needed':''),RX,PY+316);
- // footer
- c.fillStyle='#f2c230';c.font='40px "Caveat Brush",cursive';c.fillText('Book on WhatsApp, pay with MoMo',64,1292);
- c.textAlign='right';c.fillStyle=cream;c.font='bold 26px "Courier Prime",monospace';c.fillText('+250 791 744 068',1016,1290);c.textAlign='left';
-}
-const fontsReady=Promise.all(['124px "DM Serif Display"','46px "Caveat Brush"','25px "Courier Prime"','bold 25px "Courier Prime"','26px "DM Sans"'].map(f=>document.fonts.load(f))).catch(()=>{});
-const pv=$('#pv');
-function preview(){const o=order();draw(pv,{show:st.show,num:nextNum(st.show),name:$('#fName').value.trim()||'Guest name',price:Math.round(o.total/o.n),pay:$('#fPay').value,pop:$('#fPop').checked,code:st.show+'-XXXXX'})}
-function nextNum(s){return T.filter(t=>t.show===s).reduce((m,t)=>Math.max(m,t.num),0)+1}
-function toBlob(cv){return new Promise(r=>cv.toBlob(r,'image/png'))}
-
-/* ---------- issue ---------- */
-function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);sync()})}
-seg('#showSeg','show');seg('#qtySeg','qty');
-function order(){if(st.qty==='free')return{n:1,total:0};if(st.qty==='disc'){const n=Math.min(20,Math.max(1,Math.round(+$('#fQty').value||1)));return{n,total:Math.max(0,Math.round(+$('#fAmt').value||0))}}return st.qty==='4'?{n:4,total:18000}:{n:1,total:5000}}
-function sync(){const free=st.qty==='free',o=order();$('#discRow').hidden=st.qty!=='disc';$('#fPay').disabled=free;$('#tot').textContent=free?'Free':fmt(o.total)+(o.n>1?` · ${o.n} tickets`:'');preview()}
-['#fName','#fPay','#fPop'].forEach(s=>$(s).addEventListener('input',preview));['#fQty','#fAmt'].forEach(s=>$(s).addEventListener('input',sync));
-function rnd(){const a=new Uint32Array(5);crypto.getRandomValues(a);return[...a].map(v=>ALPHA[v%ALPHA.length]).join('')}
-function waNum(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='250'+d.slice(1);else if(d.length===9&&d[0]==='7')d='250'+d;return d}
-$('#go').addEventListener('click',async()=>{
- const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim();
- if(!name){$('#fName').focus();$('#goNote').textContent='Add the buyer’s name first.';return}
- if(!db)return;
- const free=st.qty==='free',o=order(),n=o.n,disc=st.qty==='disc',ord=Date.now().toString(36)+rnd().toLowerCase();
- const used=T.filter(t=>t.show===st.show&&!t.void).length;
- if(used+n>cap){$('#goNote').textContent=`That would pass ${cap} seats for this show. Raise the seat count on the Guest list tab if you have room.`;return}
- $('#go').disabled=true;$('#goNote').textContent='Saving…';
- const made=[];let num=nextNum(st.show);
- try{
-  for(let i=0;i<n;i++,num++){
-   const code=st.show+'-'+rnd();
-   const t={code,show:st.show,num,name,phone,ref:free?'':$('#fRef').value.trim(),pay:free?'Free':$('#fPay').value,price:Math.round(o.total/n),disc,pop:$('#fPop').checked,order:ord,issued:Date.now(),used:null,void:false,reward:free?($('#fRef').dataset.reward||''):''};
-   await db.doc('tickets/'+code).set(t);made.push(t);if(!T.some(x=>x.code===code))T.push(t);
+{
+  let rr2 = function(c, x, y, w, h2, r) {
+    c.beginPath();
+    c.roundRect(x, y, w, h2, r);
+  }, fit2 = function(c, txt, max, size, font) {
+    let s = size;
+    do {
+      c.font = font.replace("S", s + "px");
+    } while (c.measureText(txt).width > max && (s -= 2) > 16);
+    return s;
+  }, star2 = function(c, x, y, r) {
+    c.save();
+    c.lineWidth = 3;
+    c.lineCap = "round";
+    for (let i = 0; i < 3; i++) {
+      const a = i * Math.PI / 3;
+      c.beginPath();
+      c.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r);
+      c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      c.stroke();
+    }
+    c.restore();
+  }, chip2 = function(c, x, y, r, col, edge) {
+    c.save();
+    c.fillStyle = col;
+    c.beginPath();
+    c.arc(x, y, r, 0, 7);
+    c.fill();
+    c.strokeStyle = edge;
+    c.lineWidth = r * 0.22;
+    c.setLineDash([r * 0.32, r * 0.32]);
+    c.beginPath();
+    c.arc(x, y, r * 0.86, 0, 7);
+    c.stroke();
+    c.setLineDash([]);
+    c.lineWidth = 3;
+    c.beginPath();
+    c.arc(x, y, r * 0.52, 0, 7);
+    c.stroke();
+    c.restore();
+  }, draw2 = function(cv, t) {
+    const c = cv.getContext("2d"), S = SHOWS[t.show], W = 1080, H = 1350, cream = "#f6eddc", ink = "#1c1512";
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = S.bg;
+    c.fillRect(0, 0, W, H);
+    const ls = (v) => {
+      if ("letterSpacing" in c) c.letterSpacing = v;
+    };
+    if (t.show === "HA") {
+      for (const y of [0, H - 16]) {
+        c.fillStyle = "#1d4d35";
+        c.fillRect(0, y, W, 16);
+        c.fillStyle = "#f2c230";
+        for (let x = 24; x < W; x += 56) c.fillRect(x, y, 12, 16);
+      }
+      c.strokeStyle = "rgba(246,237,220,.8)";
+      star2(c, 640, 180, 14);
+      star2(c, 760, 150, 9);
+      c.fillStyle = "rgba(246,237,220,.7)";
+      c.beginPath();
+      c.arc(700, 200, 4, 0, 7);
+      c.fill();
+    } else {
+      c.strokeStyle = "#b8a35a";
+      c.lineWidth = 2;
+      rr2(c, 18, 18, W - 36, H - 36, 30);
+      c.stroke();
+    }
+    c.fillStyle = cream;
+    c.beginPath();
+    c.arc(112, 110, 48, 0, 7);
+    c.fill();
+    if (logo.complete && logo.naturalWidth) c.drawImage(logo, 64, 62, 96, 96);
+    c.fillStyle = cream;
+    c.font = '22px "Courier Prime",monospace';
+    ls("5px");
+    c.textAlign = "left";
+    c.fillText("SIROCCO Y SOL", 178, 102);
+    c.fillText("ROOFTOP · KIGALI", 178, 132);
+    c.font = 'bold 21px "Courier Prime",monospace';
+    ls("3px");
+    const pw = c.measureText(S.label).width + 44;
+    c.fillStyle = S.pill;
+    rr2(c, 1016 - pw, 86, pw, 48, 24);
+    c.fill();
+    c.fillStyle = S.pillInk;
+    c.fillText(S.label, 1016 - pw + 22, 118);
+    ls("0px");
+    c.save();
+    c.shadowColor = "rgba(0,0,0,.3)";
+    c.shadowBlur = 36;
+    c.shadowOffsetY = 14;
+    c.fillStyle = cream;
+    rr2(c, 64, 220, 952, 1010, 28);
+    c.fill();
+    c.restore();
+    if (t.show === "HG") {
+      chip2(c, 1e3, 250, 58, "#b3202a", cream);
+      chip2(c, 1040, 350, 40, "#1c1512", "#f2c230");
+      chip2(c, 70, 1180, 52, "#f2c230", "#1c1512");
+    }
+    const PY = 870;
+    c.fillStyle = S.bg;
+    for (const x of [64, 1016]) {
+      c.beginPath();
+      c.arc(x, PY, 26, 0, 7);
+      c.fill();
+    }
+    c.strokeStyle = "rgba(28,21,18,.35)";
+    c.lineWidth = 3;
+    c.setLineDash([10, 10]);
+    c.beginPath();
+    c.moveTo(110, PY);
+    c.lineTo(970, PY);
+    c.stroke();
+    c.setLineDash([]);
+    const X = 120;
+    c.textAlign = "left";
+    c.fillStyle = S.accent;
+    c.font = '46px "Caveat Brush",cursive';
+    c.fillText("Rooftop Movie Night presents", X, 305);
+    c.fillStyle = ink;
+    fit2(c, S.name, 840, 124, 'S "DM Serif Display",Georgia,serif');
+    c.fillText(S.name, X - 4, 428);
+    c.font = '25px "Courier Prime",monospace';
+    ls("3px");
+    c.fillStyle = "rgba(28,21,18,.8)";
+    c.fillText("TUESDAY 22 DECEMBER · " + S.time.replace("–", "-"), X, 486);
+    c.font = '20px "Courier Prime",monospace';
+    c.fillStyle = "rgba(28,21,18,.6)";
+    c.fillText("TICKET HOLDER", X, 572);
+    ls("0px");
+    c.save();
+    c.translate(850, 690);
+    c.rotate(-0.12);
+    c.strokeStyle = S.accent;
+    c.lineWidth = 5;
+    rr2(c, -130, -78, 260, 156, 18);
+    c.stroke();
+    c.lineWidth = 2;
+    rr2(c, -116, -64, 232, 128, 12);
+    c.stroke();
+    c.fillStyle = S.accent;
+    c.textAlign = "center";
+    c.font = '64px "DM Serif Display",Georgia,serif';
+    c.fillText("Admit", 0, -4);
+    c.fillText("one", 0, 52);
+    c.restore();
+    c.textAlign = "left";
+    c.fillStyle = ink;
+    fit2(c, t.name || "Guest name", 560, 60, 'S "DM Serif Display",Georgia,serif');
+    c.fillText(t.name || "Guest name", X, 640);
+    c.font = '20px "Courier Prime",monospace';
+    ls("3px");
+    c.fillStyle = "rgba(28,21,18,.6)";
+    c.fillText("PAID", X, 712);
+    ls("0px");
+    c.fillStyle = ink;
+    c.font = '34px "DM Serif Display",Georgia,serif';
+    c.fillText(t.price ? fmt(t.price) + " · " + t.pay : "Complimentary", X, 756);
+    c.font = '26px "Caveat Brush",cursive';
+    c.fillStyle = S.accent;
+    c.fillText(t.pop ? "Free popcorn — thanks for the story!" : S.sub, X, 818);
+    const q = qrcode(0, "M");
+    q.addData(t.code);
+    q.make();
+    const n = q.getModuleCount(), qs = 270, qx = X, qy = PY + 44;
+    c.fillStyle = "#fff";
+    rr2(c, qx, qy, qs, qs, 14);
+    c.fill();
+    const m = (qs - 28) / n;
+    c.fillStyle = ink;
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(qx + 14 + k * m, qy + 14 + r * m, Math.ceil(m), Math.ceil(m));
+    if (t.sample) { c.save(); c.translate(qx + qs / 2, qy + qs / 2); c.rotate(-0.35); c.fillStyle = S.accent; c.fillRect(-170, -32, 340, 64); c.fillStyle = "#fff"; c.textAlign = "center"; c.font = 'bold 40px "Courier Prime",monospace'; c.fillText("SAMPLE", 0, 14); c.restore(); }
+    const RX = 450;
+    c.font = '20px "Courier Prime",monospace';
+    ls("3px");
+    c.fillStyle = "rgba(28,21,18,.6)";
+    c.fillText("ENTRY CODE", RX, PY + 80);
+    c.fillStyle = ink;
+    c.font = 'bold 54px "Courier Prime",monospace';
+    ls("2px");
+    c.fillText(t.sample ? "SAMPLE" : t.code, RX, PY + 140);
+    ls("0px");
+    c.font = '26px "DM Sans",sans-serif';
+    c.fillStyle = "rgba(28,21,18,.85)";
+    c.fillText("Show this QR at the door. It works once:", RX, PY + 196);
+    c.fillText("copies of a used ticket won’t get in.", RX, PY + 230);
+    c.font = '19px "Courier Prime",monospace';
+    c.fillStyle = "rgba(28,21,18,.65)";
+    c.fillText("Amani Hotel Building, 4th Floor", RX, PY + 290);
+    c.fillText("KG 17 Ave, Kigali" + (t.show === "HG" ? " · 18+ ID needed" : ""), RX, PY + 316);
+    c.fillStyle = "#f2c230";
+    c.font = '40px "Caveat Brush",cursive';
+    c.fillText("Book on WhatsApp, pay with MoMo", 64, 1292);
+    c.textAlign = "right";
+    c.fillStyle = cream;
+    c.font = 'bold 26px "Courier Prime",monospace';
+    c.fillText("+250 791 744 068", 1016, 1290);
+    c.textAlign = "left";
+  }, preview2 = function() {
+    const o = order2();
+    draw2(pv, { show: st.show, num: nextNum2(st.show), name: $("#fName").value.trim() || "Guest name", price: Math.round(o.total / o.n), pay: $("#fPay").value, pop: $("#fPop").checked, code: "SAMPLE-PREVIEW-NOT-A-TICKET", sample: true });
+  }, nextNum2 = function(s) {
+    return T.filter((t) => t.show === s).reduce((m, t) => Math.max(m, t.num), 0) + 1;
+  }, toBlob2 = function(cv) {
+    return new Promise((r) => cv.toBlob(r, "image/png"));
+  }, seg2 = function(id, key) {
+    $(id).addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      st[key] = b.dataset.v;
+      for (const x of $(id).children) x.setAttribute("aria-pressed", x === b);
+      sync2();
+    });
+  }, order2 = function() {
+    if (st.qty === "free") return { n: 1, total: 0 };
+    if (st.qty === "disc") {
+      const n = Math.min(20, Math.max(1, Math.round(+$("#fQty").value || 1)));
+      return { n, total: Math.max(0, Math.round(+$("#fAmt").value || 0)) };
+    }
+    return st.qty === "4" ? { n: 4, total: 18e3 } : { n: 1, total: 5e3 };
+  }, sync2 = function() {
+    const free = st.qty === "free", o = order2();
+    $("#discRow").hidden = st.qty !== "disc";
+    $("#fPay").disabled = free;
+    $("#tot").textContent = free ? "Free" : fmt(o.total) + (o.n > 1 ? " · ".concat(o.n, " tickets") : "");
+    preview2();
+  }, rnd2 = function() {
+    const a = new Uint32Array(5);
+    crypto.getRandomValues(a);
+    return [...a].map((v) => ALPHA[v % ALPHA.length]).join("");
+  }, waNum2 = function(p) {
+    let d = String(p || "").replace(/\D/g, "");
+    if (d.startsWith("0")) d = "250" + d.slice(1);
+    else if (d.length === 9 && d[0] === "7") d = "250" + d;
+    return d;
+  }, norm2 = function(s) {
+    const v = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    let m = v.match(/^(HA|HG)([A-Z2-9]{5})$/);
+    if (m) return m[1] + "-" + m[2];
+    m = v.match(/^(HA|HG)(\d{1,3})([A-Z0-9]{4})$/);
+    return m ? "".concat(m[1], "-").concat(String(+m[2]).padStart(2, "0"), "-").concat(m[3]) : null;
+  }, result2 = function(cls, title, body, t) {
+    var _a;
+    const r = $("#res");
+    r.className = "res " + cls;
+    r.textContent = "";
+    const h2 = document.createElement("h3");
+    h2.textContent = title;
+    const p = document.createElement("p");
+    p.className = "big";
+    p.textContent = body;
+    r.append(h2, p);
+    if (t) {
+      const S = SHOWS[t.show];
+      const ul = document.createElement("ul");
+      [["Show", S.name + " · " + S.time], ["Ticket", t.code], ["Name", t.name], ["Paid", t.price ? fmt(t.price) + " · " + t.pay + (t.disc ? " (discount)" : "") : "Free ticket"]].forEach(([k, v]) => {
+        const li = document.createElement("li");
+        li.textContent = k + ": " + v;
+        ul.append(li);
+      });
+      r.append(ul);
+      if (cls === "ok") {
+        if (t.show === "HG") {
+          const f = document.createElement("span");
+          f.className = "flag";
+          f.textContent = "18+ — check ID";
+          r.append(f);
+        }
+        if (t.pop) {
+          const f = document.createElement("span");
+          f.className = "flag";
+          f.textContent = "Give free popcorn";
+          r.append(f);
+        }
+        const u = document.createElement("button");
+        u.className = "btn";
+        u.textContent = "Undo — not let in";
+        u.onclick = async () => {
+          try {
+            await db.doc("tickets/" + t.code).update({ used: null });
+            result2("", "Undone", "Ticket " + t.code + " is unused again.");
+          } catch (e) {
+            u.textContent = "Undo failed";
+          }
+        };
+        r.append(u);
+      }
+    }
+    if (typeof stream !== "undefined" && stream) {
+      const box = $("#camBox");
+      (_a = box.querySelector(".ov")) == null ? void 0 : _a.remove();
+      const o = document.createElement("div");
+      o.className = "ov " + (cls || "warn");
+      const bb = document.createElement("b");
+      bb.textContent = title;
+      o.append(bb, document.createTextNode(t ? t.name + " · " + SHOWS[t.show].name + (cls === "ok" && t.show === "HG" ? " · check ID" : "") + (cls === "ok" && t.pop ? " · popcorn" : "") : body));
+      box.append(o);
+      clearTimeout(result2.tm);
+      result2.tm = setTimeout(() => o.remove(), 4e3);
+    }
+    hist.unshift({ cls, title, code: (t == null ? void 0 : t.code) || body, at: Date.now() });
+    hist.length = Math.min(hist.length, 8);
+    $("#hist").innerHTML = hist.map((h3) => '<li><span><span class="dot" style="background:'.concat(h3.cls === "ok" ? "var(--ok)" : h3.cls === "warn" ? "#c98a10" : "var(--bad)", '"></span>').concat(esc(h3.title), " · <code>").concat(esc(h3.code), "</code></span><span>").concat(tm(h3.at), "</span></li>")).join("");
+  }, renderList2 = function() {
+    const q = $("#q").value.trim().toLowerCase(), sf = $("#fShow").value;
+    $("#bars").innerHTML = ["HA", "HG"].map((s) => {
+      const L2 = T.filter((t) => t.show === s && !t.void), inn = L2.filter((t) => t.used).length, rev = L2.reduce((a, t) => a + (t.price || 0), 0);
+      return '<div class="bar"><h4><span>'.concat(SHOWS[s].name, "</span><span>").concat(L2.length, " / ").concat(cap, '</span></h4><div class="tr"><i style="width:').concat(Math.min(100, inn / cap * 100), '%;background:var(--ok)"></i><i style="width:').concat(Math.min(100, (L2.length - inn) / cap * 100), "%;background:").concat(SHOWS[s].bg, '"></i></div><p>').concat(inn, " checked in · ").concat(L2.length - inn, " still to come · ").concat(fmt(rev), " taken</p></div>");
+    }).join("");
+    const L = T.filter((t) => (!sf || t.show === sf) && (!q || [t.name, t.phone, t.code, String(t.num), t.ref].join(" ").toLowerCase().includes(q))).sort((a, b) => a.show.localeCompare(b.show) || a.num - b.num);
+    if (!T.length) {
+      $("#tbl").innerHTML = '<div class="empty">No tickets yet. Sell the first one on the Sell tickets tab.</div>';
+      return;
+    }
+    if (!L.length) {
+      $("#tbl").innerHTML = '<div class="empty">No ticket matches that search.</div>';
+      return;
+    }
+    $("#tbl").innerHTML = '<table class="stack"><thead><tr><th>Sale #</th><th>Name</th><th>Phone</th><th>Code</th><th>Paid</th><th>Referred by</th><th>Status</th><th></th></tr></thead><tbody>'.concat(L.map((t) => '<tr><td><span class="sh" style="background:'.concat(SHOWS[t.show].bg, '">').concat(t.show, "</span>#").concat(String(t.num).padStart(2, "0"), "</td><td>").concat(esc(t.name)).concat(t.pop ? " · popcorn" : "", "</td><td>").concat(esc(t.phone), "</td><td><code>").concat(esc(t.code), "</code></td><td>").concat(t.price ? esc(fmt(t.price) + " " + t.pay) : "Free").concat(t.disc ? " · discount" : "", "</td><td>").concat(esc(t.ref), "</td><td>").concat(t.void ? '<span class="pill p-void">Cancelled</span>' : t.used ? '<span class="pill p-in">In '.concat(tm(t.used), "</span>") : '<span class="pill p-out">Not yet</span>', "</td><td>").concat(t.void ? "" : "".concat(dl ? '<button class="btn alt" data-a="dl" data-c="'.concat(esc(t.code), '">PDF</button> ') : "").concat(t.used ? '<button class="btn alt" data-a="undo" data-c="'.concat(esc(t.code), '">Undo entry</button>') : '<button class="btn alt" data-a="void" data-c="'.concat(esc(t.code), '">').concat(confirmV === t.code ? "Tap to confirm" : "Cancel", "</button>")), "</td></tr>")).join(""), "</tbody></table>");
+  }, renderRefs2 = function() {
+    const g = {};
+    for (const t of T) {
+      if (t.void) continue;
+      if (t.ref && t.price) {
+        const k = t.ref.trim().toLowerCase();
+        g[k] = g[k] || { name: t.ref.trim(), orders: /* @__PURE__ */ new Set(), buyers: [], free: 0 };
+        if (!g[k].orders.has(t.order)) {
+          g[k].orders.add(t.order);
+          g[k].buyers.push(t.name);
+        }
+      }
+    }
+    for (const t of T) {
+      if (!t.void && t.reward) {
+        const k = t.reward.toLowerCase();
+        if (g[k]) g[k].free++;
+      }
+    }
+    $("#refList").innerHTML = Object.values(g).map((r) => '<option value="'.concat(esc(r.name), '">')).join("");
+    const R = Object.values(g).sort((a, b) => b.orders.size - a.orders.size);
+    if (!R.length) {
+      $("#refBox").innerHTML = '<div class="empty">No referrals yet. When a buyer says who sent them, put that name in "Referred by".</div>';
+      return;
+    }
+    $("#refBox").innerHTML = R.map((r) => {
+      const n = r.orders.size, earned = Math.floor(n / 2), left = earned - r.free;
+      return '<div class="ref"><div><b>'.concat(esc(r.name), '</b><div class="meter">').concat(Array.from({ length: Math.max(2, Math.ceil(n / 2) * 2) }, (_, i) => '<i class="'.concat(i < n ? "on" : "", '"></i>')).join(""), "</div><p>").concat(n, " buyer").concat(n > 1 ? "s" : "", ": ").concat(esc(r.buyers.join(", ")), " · ").concat(r.free, " free given</p></div>").concat(left > 0 ? '<button class="btn" data-r="'.concat(esc(r.name), '">Give free ticket</button>') : '<span class="note">'.concat(n % 2 ? "1 more buyer to earn one" : "All rewards given", "</span>"), "</div>");
+    }).join("");
+  }, stats2 = function() {
+    const L = T.filter((t) => !t.void);
+    $("#stat").innerHTML = "<div><b>".concat(L.length, "</b>tickets out</div><div><b>").concat(L.filter((t) => t.used).length, "</b>checked in</div><div><b>").concat(esc(fmt(L.reduce((a, t) => a + (t.price || 0), 0)).replace(" RWF", "")), "</b>RWF taken</div>");
+  }, renderAll2 = function() {
+    stats2();
+    renderList2();
+    renderRefs2();
+    preview2();
+  }, tab2 = function(id) {
+    for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-selected", b.dataset.t === id);
+    for (const s of document.querySelectorAll("main section")) s.hidden = s.id !== id;
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  }, beep2 = function(ok) {
+    var _a;
+    try {
+      const A = beep2.a || (beep2.a = new AudioContext()), o = A.createOscillator(), g = A.createGain();
+      o.frequency.value = ok ? 1320 : 220;
+      o.type = ok ? "sine" : "square";
+      g.gain.value = 0.15;
+      o.connect(g).connect(A.destination);
+      o.start();
+      o.stop(A.currentTime + (ok ? 0.18 : 0.45));
+      (_a = navigator.vibrate) == null ? void 0 : _a.call(navigator, ok ? 60 : [120, 60, 120]);
+    } catch (e) {
+    }
+  }, camOff2 = function() {
+    stream == null ? void 0 : stream.getTracks().forEach((t) => t.stop());
+    stream = null;
+    vid.srcObject = null;
+    $("#camBox").hidden = true;
+    $("#camBtn").textContent = "Start camera scanner";
+  }, showApp2 = function(on) {
+    $("#login").hidden = on;
+    document.querySelector("nav").hidden = !on;
+    $("#stat").hidden = !on;
+    $("#who").hidden = !on;
+    if (on) {
+      const h2 = location.hash.slice(1);
+      tab2(mainSecs.includes(h2) ? h2 : "issue");
+    } else for (const id of mainSecs) $("#" + id).hidden = true;
+  };
+  var rr = rr2, fit = fit2, star = star2, chip = chip2, draw = draw2, preview = preview2, nextNum = nextNum2, toBlob = toBlob2, seg = seg2, order = order2, sync = sync2, rnd = rnd2, waNum = waNum2, norm = norm2, result = result2, renderList = renderList2, renderRefs = renderRefs2, stats = stats2, renderAll = renderAll2, tab = tab2, beep = beep2, camOff = camOff2, showApp = showApp2;
+  if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h2, r) {
+    r = Math.min(r, w / 2, h2 / 2);
+    this.moveTo(x + r, y);
+    this.arcTo(x + w, y, x + w, y + h2, r);
+    this.arcTo(x + w, y + h2, x, y + h2, r);
+    this.arcTo(x, y + h2, x, y, r);
+    this.arcTo(x, y, x + w, y, r);
+    this.closePath();
+  };
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const SHOWS = {
+    HA: { name: "Home Alone", label: "SHOW 1", time: "7:00 – 9:00 PM", sub: "Family-friendly · bring the kids", bg: "#a8191f", accent: "#a8191f", pill: "#1d4d35", pillInk: "#f6eddc" },
+    HG: { name: "The Hangover", label: "SHOW 2 · 18+", time: "9:30 – 11:00 PM", sub: "18+ · ID at the door", bg: "#0f4a30", accent: "#b3202a", pill: "#f2c230", pillInk: "#1c1512" }
+  };
+  const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const fmt = (n) => Number(n).toLocaleString("en-US") + " RWF";
+  let db = null, dl = null, T = [], loaded = false;
+  let st = { show: "HA", qty: "1" };
+  let cap = 60;
+  try {
+    cap = +localStorage.getItem("mn-cap") || 60;
+  } catch (e) {
   }
-  $('#goNote').textContent=`Saved ${made.length} ticket${made.length>1?'s':''}. Send ${made.length>1?'them':'it'} on WhatsApp below.`;
-  await fontsReady;showMade(made,phone);
-  $('#fName').value='';$('#fPhone').value='';$('#fRef').value='';$('#fPop').checked=false;delete $('#fRef').dataset.reward;preview();
- }catch(e){$('#goNote').textContent='Could not save: '+(e?.message||e)+'. Nothing was sent; try again.'}
- $('#go').disabled=!db;
-});
-async function cardFor(t){const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;draw(cv,t);return cv}
-async function showMade(list,phone){
- const box=$('#out');box.textContent='';
- for(const t of list){
-  const cv=await cardFor(t),url=cv.toDataURL('image/png'),S=SHOWS[t.show];
-  const msg=`Hi ${t.name}! Here is your ticket for ${S.name} at Rooftop Movie Night, Tuesday 22 December, ${S.time}. Ticket code ${t.code}. Show the QR at the door. It works once, so don't share it.`;
-  const el=document.createElement('div');el.className='tk';
-  el.innerHTML=`<img alt="Ticket image" src="${url}"><div><b>${esc(S.name)}</b><span class="code">${esc(t.code)}</span><div class="acts"></div></div>`;
-  const a=el.querySelector('.acts');
-  if(dl){const b=document.createElement('button');b.className='btn';b.textContent='Send PDF';b.onclick=()=>saveImg(t,b);a.append(b)}
-  const w=waNum(phone);if(w){const l=document.createElement('a');l.className='btn g';l.href='https://wa.me/'+w+'?text='+encodeURIComponent(msg);l.target='_blank';l.rel='noopener';l.textContent='Open WhatsApp';a.append(l)}
-  const cp=document.createElement('button');cp.className='btn alt';cp.textContent='Copy message';cp.onclick=async()=>{try{await navigator.clipboard.writeText(msg);cp.textContent='Copied'}catch(e){cp.textContent='Copy blocked'}};a.append(cp);
-  box.append(el);
- }
- if(dl&&list.length>1){const all=document.createElement('button');all.className='btn';all.textContent=`Send all ${list.length} as one PDF`;all.onclick=()=>saveImg(list[0],all,list);box.prepend(all)}
- const p=document.createElement('p');p.className='note';p.textContent=dl?'Send PDF opens your share menu: pick WhatsApp and the buyer\u2019s chat. On a computer it downloads instead.':'Press and hold a ticket image to save it, then attach it in WhatsApp.';box.append(p);
-}
-async function pdfOf(list){const J=window.jspdf?.jsPDF;if(!J)return null;const d=new J({unit:'px',format:[1080,1350],hotfixes:['px_scaling'],compress:true});
- for(let i=0;i<list.length;i++){if(i)d.addPage([1080,1350]);const cv=await cardFor(list[i]);d.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,1080,1350)}return d.output('blob')}
-async function saveImg(t,b,list){const L=list||[t],lbl=b?b.textContent:'';try{if(b)b.textContent='Making PDF…';const blob=await pdfOf(L);
- const nm=L.length>1?`tickets-${L[0].name.replace(/[^A-Za-z0-9]+/g,'-')}-${L.length}`:`ticket-${t.code}`;
- if(blob)await dl.save({filename:nm+'.pdf',data:blob});else await dl.save({filename:`ticket-${t.code}.png`,data:await toBlob(await cardFor(t))});if(b)b.textContent='Saved'}
- catch(e){if(b)b.textContent=e?.code==='declined'?lbl:'Could not save'}}
-
-/* ---------- door ---------- */
-function norm(s){const v=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');let m=v.match(/^(HA|HG)([A-Z2-9]{5})$/);if(m)return m[1]+'-'+m[2];m=v.match(/^(HA|HG)(\d{1,3})([A-Z0-9]{4})$/);return m?`${m[1]}-${String(+m[2]).padStart(2,'0')}-${m[3]}`:null}
-const hist=[];
-const tm=ms=>new Date(ms).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-function result(cls,title,body,t){
- const r=$('#res');r.className='res '+cls;r.textContent='';
- const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.className='big';p.textContent=body;r.append(h,p);
- if(t){const S=SHOWS[t.show];const ul=document.createElement('ul');[['Show',S.name+' · '+S.time],['Ticket',t.code],['Name',t.name],['Paid',t.price?fmt(t.price)+' · '+t.pay+(t.disc?' (discount)':''):'Free ticket']].forEach(([k,v])=>{const li=document.createElement('li');li.textContent=k+': '+v;ul.append(li)});r.append(ul);
-  if(cls==='ok'){if(t.show==='HG'){const f=document.createElement('span');f.className='flag';f.textContent='18+ — check ID';r.append(f)}if(t.pop){const f=document.createElement('span');f.className='flag';f.textContent='Give free popcorn';r.append(f)}
-   const u=document.createElement('button');u.className='btn';u.textContent='Undo — not let in';u.onclick=async()=>{try{await db.doc('tickets/'+t.code).update({used:null});result('','Undone','Ticket '+t.code+' is unused again.')}catch(e){u.textContent='Undo failed'}};r.append(u)}}
- if(typeof stream!=='undefined'&&stream){const box=$('#camBox');box.querySelector('.ov')?.remove();const o=document.createElement('div');o.className='ov '+(cls||'warn');const bb=document.createElement('b');bb.textContent=title;o.append(bb,document.createTextNode(t?t.name+' · '+SHOWS[t.show].name+(cls==='ok'&&t.show==='HG'?' · check ID':'')+(cls==='ok'&&t.pop?' · popcorn':''):body));box.append(o);clearTimeout(result.tm);result.tm=setTimeout(()=>o.remove(),4000)}
- hist.unshift({cls,title,code:t?.code||body,at:Date.now()});hist.length=Math.min(hist.length,8);
- $('#hist').innerHTML=hist.map(h=>`<li><span><span class="dot" style="background:${h.cls==='ok'?'var(--ok)':h.cls==='warn'?'#c98a10':'var(--bad)'}"></span>${esc(h.title)} · <code>${esc(h.code)}</code></span><span>${tm(h.at)}</span></li>`).join('');
-}
-async function check(raw){
- if(!db){result('warn','Not connected','The ticket book isn’t loaded yet. Wait a moment and try again.');return}
- if(!navigator.onLine){result('warn','No internet','Connect to the internet to check tickets. Without it a copy could get in.');return}
- const code=norm(raw);if(!code){beep(false);result('bad','Not a real ticket','"'+String(raw).slice(0,40)+'" isn’t a code this desk made.');return}
- try{
-  const s=await db.doc('tickets/'+code).get();
-  if(!s.exists){beep(false);result('bad','Not a real ticket','No ticket with code '+code+' was ever issued.');return}
-  const t={...s.data()};
-  if(t.void){beep(false);result('bad','Cancelled ticket','This ticket was cancelled. Don’t let them in on it.',t);return}
-  if(t.used){beep(false);result('bad','Already used','This ticket got in at '+tm(t.used)+'. Someone is using a copy.',t);return}
-  const ref=db.doc('tickets/'+code);let prior=null;
-  await db.runTransaction(async tx=>{const x=await tx.get(ref);prior=x.data().used||null;if(!prior)tx.update(ref,{used:Date.now()})});
-  if(prior){t.used=prior;beep(false);result('bad','Already used','This ticket got in at '+tm(prior)+'. Someone is using a copy.',t);return}
-  t.used=Date.now();beep(true);result('ok','Let them in','Valid ticket, now marked used.',t);
- }catch(e){result('warn','Couldn’t check','Connection problem: '+(e?.message||e)+'. Try again.')}
-}
-$('#codeForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#codeIn').value;$('#codeIn').value='';check(v)});
-$('#qrFile').addEventListener('change',async e=>{
- const f=e.target.files[0];e.target.value='';if(!f)return;result('','Reading…','Looking for the QR code in the photo.');
- try{const img=await createImageBitmap(f);let found=null;
-  for(const max of[1000,700,1400]){const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k);
-   const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.drawImage(img,0,0,w,h);
-   const r=jsQR(c.getImageData(0,0,w,h).data,w,h);if(r){found=r.data;break}}
-  if(found)check(found);else result('warn','No QR found','Get closer, keep it flat and try again, or type the code.');
- }catch(err){result('warn','Couldn’t read photo','Type the code instead.')}
-});
-
-/* ---------- list ---------- */
-let confirmV=null;
-function renderList(){
- const q=$('#q').value.trim().toLowerCase(),sf=$('#fShow').value;
- $('#bars').innerHTML=['HA','HG'].map(s=>{const L=T.filter(t=>t.show===s&&!t.void),inn=L.filter(t=>t.used).length,rev=L.reduce((a,t)=>a+(t.price||0),0);
-  return `<div class="bar"><h4><span>${SHOWS[s].name}</span><span>${L.length} / ${cap}</span></h4><div class="tr"><i style="width:${Math.min(100,inn/cap*100)}%;background:var(--ok)"></i><i style="width:${Math.min(100,(L.length-inn)/cap*100)}%;background:${SHOWS[s].bg}"></i></div><p>${inn} checked in · ${L.length-inn} still to come · ${fmt(rev)} taken</p></div>`}).join('');
- const L=T.filter(t=>(!sf||t.show===sf)&&(!q||[t.name,t.phone,t.code,String(t.num),t.ref].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.show.localeCompare(b.show)||a.num-b.num);
- if(!T.length){$('#tbl').innerHTML='<div class="empty">No tickets yet. Sell the first one on the Sell tickets tab.</div>';return}
- if(!L.length){$('#tbl').innerHTML='<div class="empty">No ticket matches that search.</div>';return}
- $('#tbl').innerHTML=`<table class="stack"><thead><tr><th>Sale #</th><th>Name</th><th>Phone</th><th>Code</th><th>Paid</th><th>Referred by</th><th>Status</th><th></th></tr></thead><tbody>${L.map(t=>`<tr><td><span class="sh" style="background:${SHOWS[t.show].bg}">${t.show}</span>#${String(t.num).padStart(2,'0')}</td><td>${esc(t.name)}${t.pop?' · popcorn':''}</td><td>${esc(t.phone)}</td><td><code>${esc(t.code)}</code></td><td>${t.price?esc(fmt(t.price)+' '+t.pay):'Free'}${t.disc?' · discount':''}</td><td>${esc(t.ref)}</td><td>${t.void?'<span class="pill p-void">Cancelled</span>':t.used?`<span class="pill p-in">In ${tm(t.used)}</span>`:'<span class="pill p-out">Not yet</span>'}</td><td>${t.void?'':`${dl?`<button class="btn alt" data-a="dl" data-c="${esc(t.code)}">PDF</button> `:''}${t.used?`<button class="btn alt" data-a="undo" data-c="${esc(t.code)}">Undo entry</button>`:`<button class="btn alt" data-a="void" data-c="${esc(t.code)}">${confirmV===t.code?'Tap to confirm':'Cancel'}</button>`}`}</td></tr>`).join('')}</tbody></table>`;
-}
-$('#tbl').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const code=b.dataset.c,t=T.find(x=>x.code===code);if(!t)return;
- if(b.dataset.a==='dl')return saveImg(t,b);
- try{if(b.dataset.a==='undo')await db.doc('tickets/'+code).update({used:null});
-  if(b.dataset.a==='void'){if(confirmV!==code){confirmV=code;renderList();return}confirmV=null;await db.doc('tickets/'+code).update({void:true})}}
- catch(err){b.textContent='Failed'}});
-$('#q').addEventListener('input',renderList);$('#fShow').addEventListener('change',renderList);
-$('#cap').addEventListener('change',()=>{cap=Math.max(1,+$('#cap').value||60);try{localStorage.setItem('mn-cap',cap)}catch(e){}renderAll()});
-
-/* ---------- referrals ---------- */
-function renderRefs(){
- const g={};
- for(const t of T){if(t.void)continue;
-  if(t.ref&&t.price){const k=t.ref.trim().toLowerCase();g[k]=g[k]||{name:t.ref.trim(),orders:new Set(),buyers:[],free:0};if(!g[k].orders.has(t.order)){g[k].orders.add(t.order);g[k].buyers.push(t.name)}}
- }
- for(const t of T){if(!t.void&&t.reward){const k=t.reward.toLowerCase();if(g[k])g[k].free++}}
- $('#refList').innerHTML=Object.values(g).map(r=>`<option value="${esc(r.name)}">`).join('');
- const R=Object.values(g).sort((a,b)=>b.orders.size-a.orders.size);
- if(!R.length){$('#refBox').innerHTML='<div class="empty">No referrals yet. When a buyer says who sent them, put that name in "Referred by".</div>';return}
- $('#refBox').innerHTML=R.map(r=>{const n=r.orders.size,earned=Math.floor(n/2),left=earned-r.free;
-  return `<div class="ref"><div><b>${esc(r.name)}</b><div class="meter">${Array.from({length:Math.max(2,Math.ceil(n/2)*2)},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><p>${n} buyer${n>1?'s':''}: ${esc(r.buyers.join(', '))} · ${r.free} free given</p></div>${left>0?`<button class="btn" data-r="${esc(r.name)}">Give free ticket</button>`:`<span class="note">${n%2?'1 more buyer to earn one':'All rewards given'}</span>`}</div>`}).join('');
-}
-$('#refBox').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const n=b.dataset.r;
- tab('issue');$('#qtySeg [data-v=free]').click();$('#fName').value=n;$('#fRef').value='';$('#fRef').dataset.reward=n;preview();$('#fPhone').focus()});
-
-/* ---------- shell ---------- */
-function stats(){const L=T.filter(t=>!t.void);$('#stat').innerHTML=`<div><b>${L.length}</b>tickets out</div><div><b>${L.filter(t=>t.used).length}</b>checked in</div><div><b>${esc(fmt(L.reduce((a,t)=>a+(t.price||0),0)).replace(' RWF',''))}</b>RWF taken</div>`}
-function renderAll(){stats();renderList();renderRefs();preview()}
-function tab(id){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===id);for(const s of document.querySelectorAll('main section'))s.hidden=s.id!==id;if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
-document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
-const h=location.hash.slice(1);if(['issue','door','list','refs'].includes(h))tab(h);
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['issue','door','list','refs'].includes(h))tab(h)});
-try{sync()}catch(e){console.error(e)}fontsReady.then(()=>{try{preview()}catch(e){}});if(!logo.complete)logo.onload=preview;
-const conn=$('#conn');
-function beep(ok){try{const A=beep.a||(beep.a=new AudioContext()),o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?1320:220;o.type=ok?'sine':'square';g.gain.value=.15;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+(ok?.18:.45));navigator.vibrate?.(ok?60:[120,60,120])}catch(e){}}
-/* local share/download in place of the Claude downloads capability */
-dl={save:async({filename,data})=>{const f=new File([data],filename,{type:filename.endsWith('.pdf')?'application/pdf':'image/png'});
- if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:filename});return{status:'saved'}}catch(e){if(e.name==='AbortError')throw{code:'declined'}}}
- const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
-/* camera scanner */
-const vid=$('#vid');let stream=null,busy=false,last='',lastAt=0;
-const det=('BarcodeDetector' in window)?(()=>{try{return new BarcodeDetector({formats:['qr_code']})}catch(e){return null}})():null;
-const fc=document.createElement('canvas'),fx=fc.getContext('2d',{willReadFrequently:true});
-async function frame(){if(!stream)return;let code=null;
- try{if(vid.readyState>=2){if(det){const r=await det.detect(vid);code=r[0]?.rawValue||null}else{const k=Math.min(1,640/Math.max(vid.videoWidth,vid.videoHeight));fc.width=Math.round(vid.videoWidth*k);fc.height=Math.round(vid.videoHeight*k);fx.drawImage(vid,0,0,fc.width,fc.height);const r=jsQR(fx.getImageData(0,0,fc.width,fc.height).data,fc.width,fc.height,{inversionAttempts:'dontInvert'});code=r?.data||null}}}catch(e){}
- if(code&&!busy&&!(code===last&&Date.now()-lastAt<5000)){last=code;lastAt=Date.now();busy=true;await check(code);busy=false}
- setTimeout(frame,det?150:220)}
-async function camOn(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});vid.srcObject=stream;await vid.play();$('#camBox').hidden=false;$('#camBox').scrollIntoView({block:'center'});$('#camBtn').textContent='Stop camera';beep.a?.resume?.();frame()}
- catch(e){stream=null;result('warn','Camera blocked','Allow camera access for this app in your browser settings, or take a photo of the QR instead.')}}
-function camOff(){stream?.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null;$('#camBox').hidden=true;$('#camBtn').textContent='Start camera scanner'}
-$('#camBtn').addEventListener('click',()=>{try{(beep.a||(beep.a=new AudioContext())).resume()}catch(e){}stream?camOff():camOn()});
-document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t!=='door')camOff()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)camOff()});
-const setNet=()=>{$('#offline').hidden=navigator.onLine};addEventListener('online',setNet);addEventListener('offline',setNet);setNet();
-/* firebase */
-const C=window.FIREBASE_CONFIG||window.firebaseConfig||{};
-const mainSecs=['issue','door','list','refs'];
-function showApp(on){$('#login').hidden=on;document.querySelector('nav').hidden=!on;$('#stat').hidden=!on;$('#who').hidden=!on;if(on){const h=location.hash.slice(1);tab(mainSecs.includes(h)?h:'issue')}else for(const id of mainSecs)$('#'+id).hidden=true}
-if(!C.apiKey||String(C.apiKey).includes('PASTE')){conn.textContent='Setup needed: paste your Firebase settings into config.js (see SETUP.md).';showApp(false);$('#login').hidden=true}
-else{
- try{firebase.initializeApp(C)}catch(e){conn.textContent='Firebase settings in config.js look wrong: '+e.message}const auth=firebase.auth();db=firebase.firestore();let unsub=null;
- $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#lErr').textContent='Signing in…';try{await auth.signInWithEmailAndPassword($('#lEm').value.trim(),$('#lPw').value);$('#lErr').textContent=''}catch(err){$('#lErr').textContent='Wrong email or password, or no internet.'}});
- $('#out1').addEventListener('click',()=>{camOff();auth.signOut()});
- auth.onAuthStateChanged(u=>{unsub?.();unsub=null;T=[];
-  if(!u){conn.hidden=true;showApp(false);$('#go').disabled=true;return}
-  $('#whoEm').textContent=u.email;showApp(true);conn.hidden=false;conn.textContent='Loading tickets…';
-  const timer=setTimeout(()=>{if(!loaded)conn.textContent='Still loading… check your internet.'},10000);
-  unsub=db.collection('tickets').onSnapshot(s=>{clearTimeout(timer);loaded=true;T=s.docs.map(d=>({...d.data()}));conn.hidden=true;$('#go').disabled=false;renderAll()},
-   err=>{clearTimeout(timer);conn.hidden=false;conn.textContent=err.code==='permission-denied'?'This account isn’t on the staff list. Ask the organiser to add your email to the Firestore rules.':'Could not load tickets: '+err.message});
- });
-}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  $("#cap").value = cap;
+  const logo = $("#logo");
+  const fontsReady = Promise.all(['124px "DM Serif Display"', '46px "Caveat Brush"', '25px "Courier Prime"', 'bold 25px "Courier Prime"', '26px "DM Sans"'].map((f) => document.fonts.load(f))).catch(() => {
+  });
+  const pv = $("#pv");
+  seg2("#showSeg", "show");
+  seg2("#qtySeg", "qty");
+  ["#fName", "#fPay", "#fPop"].forEach((s) => $(s).addEventListener("input", preview2));
+  ["#fQty", "#fAmt"].forEach((s) => $(s).addEventListener("input", sync2));
+  $("#go").addEventListener("click", async () => {
+    const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim();
+    if (!name) {
+      $("#fName").focus();
+      $("#goNote").textContent = "Add the buyer’s name first.";
+      return;
+    }
+    if (!db) return;
+    const free = st.qty === "free", o = order2(), n = o.n, disc = st.qty === "disc", ord = Date.now().toString(36) + rnd2().toLowerCase();
+    const used = T.filter((t) => t.show === st.show && !t.void).length;
+    if (used + n > cap) {
+      $("#goNote").textContent = "That would pass ".concat(cap, " seats for this show. Raise the seat count on the Guest list tab if you have room.");
+      return;
+    }
+    $("#go").disabled = true;
+    $("#goNote").textContent = "Saving…";
+    const made = [];
+    let num = nextNum2(st.show);
+    try {
+      for (let i = 0; i < n; i++, num++) {
+        const code = st.show + "-" + rnd2();
+        const t = { code, show: st.show, num, name, phone, ref: free ? "" : $("#fRef").value.trim(), pay: free ? "Free" : $("#fPay").value, price: Math.round(o.total / n), disc, pop: $("#fPop").checked, order: ord, issued: Date.now(), used: null, void: false, reward: free ? $("#fRef").dataset.reward || "" : "" };
+        await db.doc("tickets/" + code).set(t);
+        made.push(t);
+        if (!T.some((x) => x.code === code)) T.push(t);
+      }
+      $("#goNote").textContent = "Saved ".concat(made.length, " ticket").concat(made.length > 1 ? "s" : "", ". Send ").concat(made.length > 1 ? "them" : "it", " on WhatsApp below.");
+      await fontsReady;
+      showMade(made, phone);
+      $("#fName").value = "";
+      $("#fPhone").value = "";
+      $("#fRef").value = "";
+      $("#fPop").checked = false;
+      delete $("#fRef").dataset.reward;
+      preview2();
+    } catch (e) {
+      $("#goNote").textContent = "Could not save: " + ((e == null ? void 0 : e.message) || e) + ". Nothing was sent; try again.";
+    }
+    $("#go").disabled = !db;
+  });
+  async function cardFor(t) {
+    const cv = document.createElement("canvas");
+    cv.width = 1080;
+    cv.height = 1350;
+    draw2(cv, t);
+    return cv;
+  }
+  async function showMade(list, phone) {
+    const box = $("#out");
+    box.textContent = "";
+    for (const t of list) {
+      const cv = await cardFor(t), url = cv.toDataURL("image/png"), S = SHOWS[t.show];
+      const msg = "Hi ".concat(t.name, "! Here is your ticket for ").concat(S.name, " at Rooftop Movie Night, Tuesday 22 December, ").concat(S.time, ". Ticket code ").concat(t.code, ". Show the QR at the door. It works once, so don't share it.");
+      const el = document.createElement("div");
+      el.className = "tk";
+      el.innerHTML = '<img alt="Ticket image" src="'.concat(url, '"><div><b>').concat(esc(S.name), '</b><span class="code">').concat(esc(t.code), '</span><div class="acts"></div></div>');
+      const a = el.querySelector(".acts");
+      if (dl) {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = "Send PDF";
+        b.onclick = () => saveImg(t, b);
+        a.append(b);
+      }
+      const w = waNum2(phone);
+      if (w) {
+        const l = document.createElement("a");
+        l.className = "btn g";
+        l.href = "https://wa.me/" + w + "?text=" + encodeURIComponent(msg);
+        l.target = "_blank";
+        l.rel = "noopener";
+        l.textContent = "Open WhatsApp";
+        a.append(l);
+      }
+      const cp = document.createElement("button");
+      cp.className = "btn alt";
+      cp.textContent = "Copy message";
+      cp.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(msg);
+          cp.textContent = "Copied";
+        } catch (e) {
+          cp.textContent = "Copy blocked";
+        }
+      };
+      a.append(cp);
+      box.append(el);
+    }
+    if (dl && list.length > 1) {
+      const all = document.createElement("button");
+      all.className = "btn";
+      all.textContent = "Send all ".concat(list.length, " as one PDF");
+      all.onclick = () => saveImg(list[0], all, list);
+      box.prepend(all);
+    }
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = dl ? "Send PDF opens your share menu: pick WhatsApp and the buyer’s chat. On a computer it downloads instead." : "Press and hold a ticket image to save it, then attach it in WhatsApp.";
+    box.append(p);
+  }
+  async function pdfOf(list) {
+    var _a;
+    const J = (_a = window.jspdf) == null ? void 0 : _a.jsPDF;
+    if (!J) return null;
+    const d = new J({ unit: "px", format: [1080, 1350], hotfixes: ["px_scaling"], compress: true });
+    for (let i = 0; i < list.length; i++) {
+      if (i) d.addPage([1080, 1350]);
+      const cv = await cardFor(list[i]);
+      d.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 1080, 1350);
+    }
+    return d.output("blob");
+  }
+  async function saveImg(t, b, list) {
+    const L = list || [t], lbl = b ? b.textContent : "";
+    try {
+      if (b) b.textContent = "Making PDF…";
+      const blob = await pdfOf(L);
+      const nm = L.length > 1 ? "tickets-".concat(L[0].name.replace(/[^A-Za-z0-9]+/g, "-"), "-").concat(L.length) : "ticket-".concat(t.code);
+      if (blob) await dl.save({ filename: nm + ".pdf", data: blob });
+      else await dl.save({ filename: "ticket-".concat(t.code, ".png"), data: await toBlob2(await cardFor(t)) });
+      if (b) b.textContent = "Saved";
+    } catch (e) {
+      if (b) b.textContent = (e == null ? void 0 : e.code) === "declined" ? lbl : "Could not save";
+    }
+  }
+  const hist = [];
+  const tm = (ms) => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  async function check(raw) {
+    if (!db) {
+      result2("warn", "Not connected", "The ticket book isn’t loaded yet. Wait a moment and try again.");
+      return;
+    }
+    if (!navigator.onLine) {
+      result2("warn", "No internet", "Connect to the internet to check tickets. Without it a copy could get in.");
+      return;
+    }
+    const code = norm2(raw);
+    if (!code) {
+      beep2(false);
+      result2("bad", "Not a real ticket", '"' + String(raw).slice(0, 40) + '" isn’t a code this desk made.');
+      return;
+    }
+    try {
+      const s = await db.doc("tickets/" + code).get();
+      if (!s.exists) {
+        beep2(false);
+        result2("bad", "Not a real ticket", "No ticket with code " + code + " was ever issued.");
+        return;
+      }
+      const t = __spreadValues({}, s.data());
+      if (t.void) {
+        beep2(false);
+        result2("bad", "Cancelled ticket", "This ticket was cancelled. Don’t let them in on it.", t);
+        return;
+      }
+      if (t.used) {
+        beep2(false);
+        result2("bad", "Already used", "This ticket got in at " + tm(t.used) + ". Someone is using a copy.", t);
+        return;
+      }
+      const ref = db.doc("tickets/" + code);
+      let prior = null;
+      await db.runTransaction(async (tx) => {
+        const x = await tx.get(ref);
+        prior = x.data().used || null;
+        if (!prior) tx.update(ref, { used: Date.now() });
+      });
+      if (prior) {
+        t.used = prior;
+        beep2(false);
+        result2("bad", "Already used", "This ticket got in at " + tm(prior) + ". Someone is using a copy.", t);
+        return;
+      }
+      t.used = Date.now();
+      beep2(true);
+      result2("ok", "Let them in", "Valid ticket, now marked used.", t);
+    } catch (e) {
+      result2("warn", "Couldn’t check", "Connection problem: " + ((e == null ? void 0 : e.message) || e) + ". Try again.");
+    }
+  }
+  $("#codeForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = $("#codeIn").value;
+    $("#codeIn").value = "";
+    check(v);
+  });
+  $("#qrFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    result2("", "Reading…", "Looking for the QR code in the photo.");
+    try {
+      const img = await createImageBitmap(f);
+      let found = null;
+      for (const max of [1e3, 700, 1400]) {
+        const k = Math.min(1, max / Math.max(img.width, img.height)), w = Math.round(img.width * k), h2 = Math.round(img.height * k);
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h2;
+        const c = cv.getContext("2d");
+        c.drawImage(img, 0, 0, w, h2);
+        const r = jsQR(c.getImageData(0, 0, w, h2).data, w, h2);
+        if (r) {
+          found = r.data;
+          break;
+        }
+      }
+      if (found) check(found);
+      else result2("warn", "No QR found", "Get closer, keep it flat and try again, or type the code.");
+    } catch (err) {
+      result2("warn", "Couldn’t read photo", "Type the code instead.");
+    }
+  });
+  let confirmV = null;
+  $("#tbl").addEventListener("click", async (e) => {
+    const b = e.target.closest("button[data-a]");
+    if (!b) return;
+    const code = b.dataset.c, t = T.find((x) => x.code === code);
+    if (!t) return;
+    if (b.dataset.a === "dl") return saveImg(t, b);
+    try {
+      if (b.dataset.a === "undo") await db.doc("tickets/" + code).update({ used: null });
+      if (b.dataset.a === "void") {
+        if (confirmV !== code) {
+          confirmV = code;
+          renderList2();
+          return;
+        }
+        confirmV = null;
+        await db.doc("tickets/" + code).update({ void: true });
+      }
+    } catch (err) {
+      b.textContent = "Failed";
+    }
+  });
+  $("#q").addEventListener("input", renderList2);
+  $("#fShow").addEventListener("change", renderList2);
+  $("#cap").addEventListener("change", () => {
+    cap = Math.max(1, +$("#cap").value || 60);
+    try {
+      localStorage.setItem("mn-cap", cap);
+    } catch (e) {
+    }
+    renderAll2();
+  });
+  $("#refBox").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-r]");
+    if (!b) return;
+    const n = b.dataset.r;
+    tab2("issue");
+    $("#qtySeg [data-v=free]").click();
+    $("#fName").value = n;
+    $("#fRef").value = "";
+    $("#fRef").dataset.reward = n;
+    preview2();
+    $("#fPhone").focus();
+  });
+  document.querySelector("nav").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) tab2(b.dataset.t);
+  });
+  const h = location.hash.slice(1);
+  if (["issue", "door", "list", "refs"].includes(h)) tab2(h);
+  window.addEventListener("hashchange", () => {
+    const h2 = location.hash.slice(1);
+    if (["issue", "door", "list", "refs"].includes(h2)) tab2(h2);
+  });
+  try {
+    sync2();
+  } catch (e) {
+    console.error(e);
+  }
+  fontsReady.then(() => {
+    try {
+      preview2();
+    } catch (e) {
+    }
+  });
+  if (!logo.complete) logo.onload = preview2;
+  const conn = $("#conn");
+  dl = { save: async ({ filename, data }) => {
+    var _a;
+    const f = new File([data], filename, { type: filename.endsWith(".pdf") ? "application/pdf" : "image/png" });
+    if ((_a = navigator.canShare) == null ? void 0 : _a.call(navigator, { files: [f] })) {
+      try {
+        await navigator.share({ files: [f], title: filename });
+        return { status: "saved" };
+      } catch (e) {
+        if (e.name === "AbortError") throw { code: "declined" };
+      }
+    }
+    const u = URL.createObjectURL(f), a = document.createElement("a");
+    a.href = u;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4e3);
+    return { status: "saved" };
+  } };
+  const vid = $("#vid");
+  let stream = null, busy = false, last = "", lastAt = 0;
+  const det = "BarcodeDetector" in window ? (() => {
+    try {
+      return new BarcodeDetector({ formats: ["qr_code"] });
+    } catch (e) {
+      return null;
+    }
+  })() : null;
+  const fc = document.createElement("canvas"), fx = fc.getContext("2d", { willReadFrequently: true });
+  async function frame() {
+    var _a;
+    if (!stream) return;
+    let code = null;
+    try {
+      if (vid.readyState >= 2) {
+        if (det) {
+          const r = await det.detect(vid);
+          code = ((_a = r[0]) == null ? void 0 : _a.rawValue) || null;
+        } else {
+          const k = Math.min(1, 640 / Math.max(vid.videoWidth, vid.videoHeight));
+          fc.width = Math.round(vid.videoWidth * k);
+          fc.height = Math.round(vid.videoHeight * k);
+          fx.drawImage(vid, 0, 0, fc.width, fc.height);
+          const r = jsQR(fx.getImageData(0, 0, fc.width, fc.height).data, fc.width, fc.height, { inversionAttempts: "dontInvert" });
+          code = (r == null ? void 0 : r.data) || null;
+        }
+      }
+    } catch (e) {
+    }
+    if (code && !busy && !(code === last && Date.now() - lastAt < 5e3)) {
+      last = code;
+      lastAt = Date.now();
+      busy = true;
+      await check(code);
+      busy = false;
+    }
+    setTimeout(frame, det ? 150 : 220);
+  }
+  async function camOn() {
+    var _a, _b;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+      vid.srcObject = stream;
+      await vid.play();
+      $("#camBox").hidden = false;
+      $("#camBox").scrollIntoView({ block: "center" });
+      $("#camBtn").textContent = "Stop camera";
+      (_b = (_a = beep2.a) == null ? void 0 : _a.resume) == null ? void 0 : _b.call(_a);
+      frame();
+    } catch (e) {
+      stream = null;
+      result2("warn", "Camera blocked", "Allow camera access for this app in your browser settings, or take a photo of the QR instead.");
+    }
+  }
+  $("#camBtn").addEventListener("click", () => {
+    try {
+      (beep2.a || (beep2.a = new AudioContext())).resume();
+    } catch (e) {
+    }
+    stream ? camOff2() : camOn();
+  });
+  document.querySelector("nav").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b && b.dataset.t !== "door") camOff2();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) camOff2();
+  });
+  const setNet = () => {
+    $("#offline").hidden = navigator.onLine;
+  };
+  addEventListener("online", setNet);
+  addEventListener("offline", setNet);
+  setNet();
+  const C = window.FIREBASE_CONFIG || window.firebaseConfig || {};
+  const mainSecs = ["issue", "door", "list", "refs"];
+  if (!C.apiKey || String(C.apiKey).includes("PASTE")) {
+    conn.textContent = "Setup needed: paste your Firebase settings into config.js (see SETUP.md).";
+    showApp2(false);
+    $("#login").hidden = true;
+  } else {
+    try {
+      firebase.initializeApp(C);
+    } catch (e) {
+      conn.textContent = "Firebase settings in config.js look wrong: " + e.message;
+    }
+    const auth = firebase.auth();
+    db = firebase.firestore();
+    let unsub = null;
+    $("#loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("#lErr").textContent = "Signing in…";
+      try {
+        await auth.signInWithEmailAndPassword($("#lEm").value.trim(), $("#lPw").value);
+        $("#lErr").textContent = "";
+      } catch (err) {
+        $("#lErr").textContent = "Wrong email or password, or no internet.";
+      }
+    });
+    $("#out1").addEventListener("click", () => {
+      camOff2();
+      auth.signOut();
+    });
+    auth.onAuthStateChanged((u) => {
+      unsub == null ? void 0 : unsub();
+      unsub = null;
+      T = [];
+      if (!u) {
+        conn.hidden = true;
+        showApp2(false);
+        $("#go").disabled = true;
+        return;
+      }
+      $("#whoEm").textContent = u.email;
+      showApp2(true);
+      conn.hidden = false;
+      conn.textContent = "Loading tickets…";
+      const timer = setTimeout(() => {
+        if (!loaded) conn.textContent = "Still loading… check your internet.";
+      }, 1e4);
+      unsub = db.collection("tickets").onSnapshot(
+        (s) => {
+          clearTimeout(timer);
+          loaded = true;
+          T = s.docs.map((d) => __spreadValues({}, d.data()));
+          conn.hidden = true;
+          $("#go").disabled = false;
+          renderAll2();
+        },
+        (err) => {
+          clearTimeout(timer);
+          conn.hidden = false;
+          conn.textContent = err.code === "permission-denied" ? "This account isn’t on the staff list. Ask the organiser to add your email to the Firestore rules." : "Could not load tickets: " + err.message;
+        }
+      );
+    });
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {
+  });
 }
 </script>
 </body>
