@@ -227,6 +227,7 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
 <script src="config.js"></script>
 <script>
 {
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SHOWS={
@@ -433,7 +434,7 @@ function tab(id){for(const b of document.querySelectorAll('nav button'))b.setAtt
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
 const h=location.hash.slice(1);if(['issue','door','list','refs'].includes(h))tab(h);
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['issue','door','list','refs'].includes(h))tab(h)});
-sync();fontsReady.then(preview);if(!logo.complete)logo.onload=preview;
+try{sync()}catch(e){console.error(e)}fontsReady.then(()=>{try{preview()}catch(e){}});if(!logo.complete)logo.onload=preview;
 const conn=$('#conn');
 function beep(ok){try{const A=beep.a||(beep.a=new AudioContext()),o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?1320:220;o.type=ok?'sine':'square';g.gain.value=.15;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+(ok?.18:.45));navigator.vibrate?.(ok?60:[120,60,120])}catch(e){}}
 /* local share/download in place of the Claude downloads capability */
@@ -456,12 +457,12 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 document.addEventListener('visibilitychange',()=>{if(document.hidden)camOff()});
 const setNet=()=>{$('#offline').hidden=navigator.onLine};addEventListener('online',setNet);addEventListener('offline',setNet);setNet();
 /* firebase */
-const C=window.FIREBASE_CONFIG||{};
+const C=window.FIREBASE_CONFIG||window.firebaseConfig||{};
 const mainSecs=['issue','door','list','refs'];
 function showApp(on){$('#login').hidden=on;document.querySelector('nav').hidden=!on;$('#stat').hidden=!on;$('#who').hidden=!on;if(on){const h=location.hash.slice(1);tab(mainSecs.includes(h)?h:'issue')}else for(const id of mainSecs)$('#'+id).hidden=true}
 if(!C.apiKey||String(C.apiKey).includes('PASTE')){conn.textContent='Setup needed: paste your Firebase settings into config.js (see SETUP.md).';showApp(false);$('#login').hidden=true}
 else{
- firebase.initializeApp(C);const auth=firebase.auth();db=firebase.firestore();let unsub=null;
+ try{firebase.initializeApp(C)}catch(e){conn.textContent='Firebase settings in config.js look wrong: '+e.message}const auth=firebase.auth();db=firebase.firestore();let unsub=null;
  $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#lErr').textContent='Signing in…';try{await auth.signInWithEmailAndPassword($('#lEm').value.trim(),$('#lPw').value);$('#lErr').textContent=''}catch(err){$('#lErr').textContent='Wrong email or password, or no internet.'}});
  $('#out1').addEventListener('click',()=>{camOff();auth.signOut()});
  auth.onAuthStateChanged(u=>{unsub?.();unsub=null;T=[];
