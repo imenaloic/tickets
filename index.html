@@ -114,7 +114,7 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
 #login form{display:grid;gap:4px}#login .btn{margin-top:16px}
 .who{display:flex;gap:10px;align-items:center;font-size:13px;color:#f6eddc}
 .who button{min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid rgba(246,237,220,.5);background:transparent;color:#f6eddc;font:600 13px "DM Sans",sans-serif;cursor:pointer}
-.cam{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1/1}
+.cam{position:relative;border-radius:16px;overflow:hidden;background:#000;height:min(86vw,460px)}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam::after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
 .ov{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;color:#fff;font:700 18px/1.25 "DM Sans",sans-serif}.ov b{display:block;font:400 30px/1.05 "DM Serif Display",serif}.ov.ok{background:var(--ok)}.ov.bad{background:var(--bad)}.ov.warn{background:#c98a10}
@@ -194,6 +194,7 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
    <div class="scan">
     <h2>Check a ticket</h2>
     <button class="btn g" id="camBtn" type="button">Start camera scanner</button>
+    <p class="note" id="camMsg" style="margin:0" aria-live="polite"></p>
     <div class="cam" id="camBox" hidden><video id="vid" playsinline muted></video></div>
     <label class="btn alt" for="qrFile" style="margin:0;min-height:48px;font-size:16px">Or take a photo of the QR</label>
     <input type="file" id="qrFile" accept="image/*" capture="environment" hidden>
@@ -607,7 +608,7 @@ var __spreadValues = (a, b) => {
   }, beep2 = function(ok) {
     var _a;
     try {
-      const A = beep2.a || (beep2.a = new AudioContext()), o = A.createOscillator(), g = A.createGain();
+      const A = beep2.a || (beep2.a = new (window.AudioContext || window.webkitAudioContext)()), o = A.createOscillator(), g = A.createGain();
       o.frequency.value = ok ? 1320 : 220;
       o.type = ok ? "sine" : "square";
       g.gain.value = 0.15;
@@ -803,6 +804,7 @@ var __spreadValues = (a, b) => {
       result2("warn", "No internet", "Connect to the internet to check tickets. Without it a copy could get in.");
       return;
     }
+    if (/^SAMPLE/i.test(String(raw))) { result2("warn", "That\u2019s the sample", "That QR is the on-screen preview, not a ticket. Scan the buyer\u2019s ticket."); return; }
     const code = norm2(raw);
     if (!code) {
       beep2(false);
@@ -1007,24 +1009,41 @@ var __spreadValues = (a, b) => {
     setTimeout(frame, det ? 150 : 220);
   }
   async function camOn() {
-    var _a, _b;
+    const msg = $("#camMsg");
+    msg.textContent = "Starting camera\u2026";
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      msg.textContent = "This browser can\u2019t open the camera here. Open the link in Chrome (Android) or Safari (iPhone) instead of the home-screen icon, or use \u201cOr take a photo of the QR\u201d.";
+      return;
+    }
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
-      vid.srcObject = stream;
-      await vid.play();
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+      } catch (e1) {
+        if (e1 && (e1.name === "NotAllowedError" || e1.name === "SecurityError")) throw e1;
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
+      vid.setAttribute("playsinline", "");
+      vid.setAttribute("autoplay", "");
+      vid.muted = true;
       $("#camBox").hidden = false;
+      vid.srcObject = stream;
+      try { await vid.play(); } catch (e2) {}
       $("#camBox").scrollIntoView({ block: "center" });
       $("#camBtn").textContent = "Stop camera";
-      (_b = (_a = beep2.a) == null ? void 0 : _a.resume) == null ? void 0 : _b.call(_a);
+      msg.textContent = "Point it at the QR. Results show over the camera.";
+      try { if (beep2.a) beep2.a.resume(); } catch (e3) {}
       frame();
     } catch (e) {
+      if (stream) stream.getTracks().forEach((t) => t.stop());
       stream = null;
-      result2("warn", "Camera blocked", "Allow camera access for this app in your browser settings, or take a photo of the QR instead.");
+      $("#camBox").hidden = true;
+      const n = e && e.name || "";
+      msg.textContent = n === "NotAllowedError" ? "Camera permission was refused. iPhone: Settings \u203a Safari \u203a Camera \u203a Allow. Android: tap the lock icon by the address \u203a Permissions \u203a Camera \u203a Allow. Then try again." : n === "NotFoundError" ? "No camera was found on this device." : n === "NotReadableError" ? "Another app is using the camera. Close it and try again." : "Camera didn\u2019t start (" + (n || "error") + ": " + (e && e.message || "") + "). Use \u201cOr take a photo of the QR\u201d for now.";
     }
   }
   $("#camBtn").addEventListener("click", () => {
     try {
-      (beep2.a || (beep2.a = new AudioContext())).resume();
+      (beep2.a || (beep2.a = new (window.AudioContext || window.webkitAudioContext)())).resume();
     } catch (e) {
     }
     stream ? camOff2() : camOn();
