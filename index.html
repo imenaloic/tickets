@@ -185,7 +185,7 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
     <div class="out" id="out"></div>
    </div>
    <div class="prev"><canvas id="pv" width="1080" height="1350" aria-label="Ticket preview"></canvas>
-    <p class="note">Preview. Each real ticket gets its own code and QR.</p></div>
+    <p class="note">Preview only. The real code and QR appear when you tap Create ticket.</p></div>
   </div>
  </section>
 
@@ -416,7 +416,7 @@ var __spreadValues = (a, b) => {
     const m = (qs - 28) / n;
     c.fillStyle = ink;
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(qx + 14 + k * m, qy + 14 + r * m, Math.ceil(m), Math.ceil(m));
-    if (t.sample) { c.save(); c.translate(qx + qs / 2, qy + qs / 2); c.rotate(-0.35); c.fillStyle = S.accent; c.fillRect(-170, -32, 340, 64); c.fillStyle = "#fff"; c.textAlign = "center"; c.font = 'bold 40px "Courier Prime",monospace'; c.fillText("SAMPLE", 0, 14); c.restore(); }
+    if (t.sample) { c.save(); c.translate(qx + qs / 2, qy + qs / 2); c.rotate(-0.35); c.fillStyle = S.accent; c.fillRect(-170, -32, 340, 64); c.fillStyle = "#fff"; c.textAlign = "center"; c.font = 'bold 40px "Courier Prime",monospace'; c.fillText("PREVIEW", 0, 14); c.restore(); }
     const RX = 450;
     c.font = '20px "Courier Prime",monospace';
     ls("3px");
@@ -425,7 +425,7 @@ var __spreadValues = (a, b) => {
     c.fillStyle = ink;
     c.font = 'bold 54px "Courier Prime",monospace';
     ls("2px");
-    c.fillText(t.sample ? "SAMPLE" : t.code, RX, PY + 140);
+    c.fillText(t.sample ? t.show + "-\u2022\u2022\u2022\u2022\u2022" : t.code, RX, PY + 140);
     ls("0px");
     c.font = '26px "DM Sans",sans-serif';
     c.fillStyle = "rgba(28,21,18,.85)";
@@ -445,7 +445,7 @@ var __spreadValues = (a, b) => {
     c.textAlign = "left";
   }, preview2 = function() {
     const o = order2();
-    draw2(pv, { show: st.show, num: nextNum2(st.show), name: $("#fName").value.trim() || "Guest name", price: Math.round(o.total / o.n), pay: $("#fPay").value, pop: $("#fPop").checked, code: "SAMPLE-PREVIEW-NOT-A-TICKET", sample: true });
+    draw2(pv, { show: st.show, num: nextNum2(st.show), name: $("#fName").value.trim() || "Guest name", price: Math.round(o.total / o.n), pay: $("#fPay").value, pop: $("#fPop").checked, code: "SAMPLE-PREVIEW-NOT-A-TICKET", sample: true, show: st.show });
   }, nextNum2 = function(s) {
     return T.filter((t) => t.show === s).reduce((m, t) => Math.max(m, t.num), 0) + 1;
   }, toBlob2 = function(cv) {
@@ -663,6 +663,7 @@ var __spreadValues = (a, b) => {
   const logo = $("#logo");
   const fontsReady = Promise.all(['124px "DM Serif Display"', '46px "Caveat Brush"', '25px "Courier Prime"', 'bold 25px "Courier Prime"', '26px "DM Sans"'].map((f) => document.fonts.load(f))).catch(() => {
   });
+  const fontsOk = () => Promise.race([fontsReady, new Promise((r) => setTimeout(r, 2500))]);
   const pv = $("#pv");
   seg2("#showSeg", "show");
   seg2("#qtySeg", "qty");
@@ -695,8 +696,13 @@ var __spreadValues = (a, b) => {
         if (!T.some((x) => x.code === code)) T.push(t);
       }
       $("#goNote").textContent = "Saved ".concat(made.length, " ticket").concat(made.length > 1 ? "s" : "", ". Send ").concat(made.length > 1 ? "them" : "it", " on WhatsApp below.");
-      await fontsReady;
-      showMade(made, phone);
+      await fontsOk();
+      try {
+        await showMade(made, phone);
+        $("#out").scrollIntoView({ block: "start", behavior: "smooth" });
+      } catch (e2) {
+        $("#goNote").textContent = "Saved, but the ticket picture failed: " + (e2 && e2.message || e2) + ". Open the Guest list tab to send it.";
+      }
       $("#fName").value = "";
       $("#fPhone").value = "";
       $("#fRef").value = "";
@@ -763,6 +769,8 @@ var __spreadValues = (a, b) => {
       all.onclick = () => saveImg(list[0], all, list);
       box.prepend(all);
     }
+    list.forEach((t) => prep([t]));
+    if (list.length > 1) prep(list);
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = dl ? "Send PDF opens your share menu: pick WhatsApp and the buyer’s chat. On a computer it downloads instead." : "Press and hold a ticket image to save it, then attach it in WhatsApp.";
@@ -780,17 +788,28 @@ var __spreadValues = (a, b) => {
     }
     return d.output("blob");
   }
+  const pdfCache = new Map();
+  function prep(L) {
+    const k = L.map((t) => t.code).join(",");
+    if (!pdfCache.has(k)) pdfCache.set(k, fontsOk().then(() => pdfOf(L)).then((b) => (pdfCache.set(k, b), b), () => (pdfCache.delete(k), null)));
+    return k;
+  }
   async function saveImg(t, b, list) {
-    const L = list || [t], lbl = b ? b.textContent : "";
+    const L = list || [t], lbl = b ? b.dataset.lbl || (b.dataset.lbl = b.textContent) : "";
+    const nm = L.length > 1 ? "tickets-".concat(L[0].name.replace(/[^A-Za-z0-9]+/g, "-"), "-").concat(L.length) : "ticket-".concat(t.code);
+    const k = prep(L);
+    let blob = pdfCache.get(k);
+    if (!(blob instanceof Blob)) {
+      if (b) b.textContent = "Making PDF\u2026";
+      blob = await blob;
+      if (b) b.textContent = blob ? "Ready \u2014 tap to send" : "Could not make PDF";
+      return;
+    }
     try {
-      if (b) b.textContent = "Making PDF…";
-      const blob = await pdfOf(L);
-      const nm = L.length > 1 ? "tickets-".concat(L[0].name.replace(/[^A-Za-z0-9]+/g, "-"), "-").concat(L.length) : "ticket-".concat(t.code);
-      if (blob) await dl.save({ filename: nm + ".pdf", data: blob });
-      else await dl.save({ filename: "ticket-".concat(t.code, ".png"), data: await toBlob2(await cardFor(t)) });
-      if (b) b.textContent = "Saved";
+      await dl.save({ filename: nm + ".pdf", data: blob });
+      if (b) b.textContent = "Sent \u2014 send again";
     } catch (e) {
-      if (b) b.textContent = (e == null ? void 0 : e.code) === "declined" ? lbl : "Could not save";
+      if (b) b.textContent = (e == null ? void 0 : e.code) === "declined" ? lbl : "Could not send \u2014 try again";
     }
   }
   const hist = [];
