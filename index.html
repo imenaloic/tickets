@@ -243,7 +243,8 @@ var __spreadValues = (a, b) => {
     }
   return a;
 };
-{
+(function () {
+"use strict";
   let rr2 = function(c, x, y, w, h2, r) {
     c.beginPath();
     c.roundRect(x, y, w, h2, r);
@@ -1145,7 +1146,7 @@ var __spreadValues = (a, b) => {
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {
   });
-}
+})();
 </script>
 </body>
 </html>
