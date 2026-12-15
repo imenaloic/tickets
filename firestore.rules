@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the emails in this list can see, sell or check tickets.
+    // Put your own email and each gate person's email here, in lowercase.
+    match /tickets/{code} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email in [
+          'you@example.com',
+          'gate1@example.com'
+        ];
+    }
+  }
+}
