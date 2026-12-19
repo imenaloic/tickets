@@ -120,6 +120,7 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
 .ov{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;color:#fff;font:700 18px/1.25 "DM Sans",sans-serif}.ov b{display:block;font:400 30px/1.05 "DM Serif Display",serif}.ov.ok{background:var(--ok)}.ov.bad{background:var(--bad)}.ov.warn{background:#c98a10}
 .offline{background:var(--bad);color:#fff;text-align:center;padding:8px;font-weight:700}
 @media(max-width:600px){.top{gap:10px}.top img{width:44px;height:44px}.top h1{font-size:28px}.top p{font-size:20px}.stat{margin-left:0;width:100%;gap:16px}.stat b{font-size:22px}.who{width:100%}main{padding-block:16px 40px}.panel{padding:16px}h2{font-size:26px}}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.ordTop{display:flex;justify-content:space-between;gap:10px;align-items:center}.ordTop b{font:400 24px "DM Serif Display",serif}.ord p{margin:6px 0}.ordTx{background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0}.ordTx span{display:block;font-size:12px;color:var(--mute)}.ordTx code{font-size:22px}.ordWarn{color:var(--bad);font-weight:700}.ord .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ord .acts .btn{flex:1 1 160px}#ordDone li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 @media(prefers-reduced-motion:no-preference){.res{transition:background .15s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]||{}).textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -139,6 +140,7 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
    <button role="tab" data-t="door" aria-selected="false">Door check</button>
    <button role="tab" data-t="list" aria-selected="false">Guest list</button>
    <button role="tab" data-t="refs" aria-selected="false">Referrals</button>
+   <button role="tab" data-t="orders" aria-selected="false">Online orders</button>
   </nav>
  </div>
 </header>
@@ -217,6 +219,14 @@ td .btn{min-height:40px;padding:0 12px;font-size:13px}
   <h2>Who brought buyers</h2>
   <p class="note" style="margin:-6px 0 16px">Counts paid bookings with a "Referred by" name. Every 2 buyers earns 1 free ticket.</p>
   <div class="refs" id="refBox"></div>
+ </section>
+
+ <section id="orders" hidden>
+  <h2>Online orders</h2>
+  <p class="note" style="margin:-6px 0 16px">Customers who bought on the Live with Passion page. Match each transaction ID to a MoMo text on your phone, then approve. Their ticket appears on their page straight away.</p>
+  <p class="msg" id="ordMsg" hidden></p>
+  <div id="ordPend"></div>
+  <div id="ordDoneWrap" hidden><h3 style="margin:24px 0 8px">Recently handled</h3><ul class="hist" id="ordDone" style="list-style:none;padding:0"></ul></div>
  </section>
 </div></main>
 
@@ -654,6 +664,7 @@ var __spreadValues = (a, b) => {
   const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const fmt = (n) => Number(n).toLocaleString("en-US") + " RWF";
   let db = null, dl = null, T = [], loaded = false;
+  window.__lwp = { getT: function() { return T; }, getCap: function() { return cap; } };
   let st = { show: "HA", qty: "1" };
   let cap = 60;
   try {
@@ -951,10 +962,10 @@ var __spreadValues = (a, b) => {
     if (b) tab2(b.dataset.t);
   });
   const h = location.hash.slice(1);
-  if (["issue", "door", "list", "refs"].includes(h)) tab2(h);
+  if (["issue", "door", "list", "refs", "orders"].includes(h)) tab2(h);
   window.addEventListener("hashchange", () => {
     const h2 = location.hash.slice(1);
-    if (["issue", "door", "list", "refs"].includes(h2)) tab2(h2);
+    if (["issue", "door", "list", "refs", "orders"].includes(h2)) tab2(h2);
   });
   try {
     sync2();
@@ -1082,7 +1093,7 @@ var __spreadValues = (a, b) => {
   addEventListener("offline", setNet);
   setNet();
   const C = window.FIREBASE_CONFIG || window.firebaseConfig || {};
-  const mainSecs = ["issue", "door", "list", "refs"];
+  const mainSecs = ["issue", "door", "list", "refs", "orders"];
   if (!C.apiKey || String(C.apiKey).includes("PASTE")) {
     conn.textContent = "Setup needed: paste your Firebase settings into config.js (see SETUP.md).";
     showApp2(false);
@@ -1148,5 +1159,6 @@ var __spreadValues = (a, b) => {
   });
 })();
 </script>
+<script src="orders.js"></script>
 </body>
 </html>
